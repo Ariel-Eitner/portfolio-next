@@ -46,7 +46,7 @@ const tools = [
     description:
       "Exploración visual de referencias, modificaciones y derogaciones entre normas.",
     detail:
-      "Una norma seleccionada destaca sus conexiones para explorar el contexto de la disposición.",
+      "La selección muestra el tipo y la dirección de sus conexiones. En el ámbito municipal, permite abrir un informe con vista previa y descarga en PDF o Word.",
   },
 ] as const;
 

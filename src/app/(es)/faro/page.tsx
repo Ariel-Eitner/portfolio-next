@@ -187,6 +187,24 @@ export default function FaroPage() {
 
         <ToolsShowcase />
 
+        <section className={styles.section} aria-labelledby="informes-titulo">
+          <div className={styles.sectionIntro}>
+            <p className={styles.eyebrow}>DEL MAPA AL DOCUMENTO</p>
+            <div>
+              <h2 id="informes-titulo">Del mapa a un informe<br /><em>para compartir.</em></h2>
+              <p>Reúna las conexiones de una norma o de un mapa filtrado en un
+                documento de consulta. Revise la vista previa y descargue el
+                informe en PDF o Word para acompañar el trabajo del equipo.</p>
+              <p>Los informes distinguen las relaciones registradas de las citas
+                detectadas, indican la dirección de los vínculos e incluyen
+                enlaces para continuar la lectura.</p>
+              <Link href="/faro/como-funciona#compartir" className={styles.textLink}>
+                Ver cómo preparar un informe <Arrow />
+              </Link>
+            </div>
+          </div>
+        </section>
+
         <section className={styles.demoSection} aria-labelledby="demo-titulo">
           <div className={styles.demoGallery}>
             <div className={styles.sectionIntro}>
@@ -333,14 +351,14 @@ export default function FaroPage() {
             </article>
             <article className={styles.implementationCard}>
               <div className={styles.implementationText}>
-                <h3>Un circuito para actualizar la normativa</h3>
+                <h3>Un equipo con herramientas para mantenerla</h3>
                 <p>
-                  La implementación define responsables, revisión de fuentes y
-                  frecuencia de publicación con el equipo municipal. Las
-                  referencias, modificaciones y derogaciones se incorporan
-                  conforme se verifica la información. El alcance de la
-                  capacitación, el soporte y el mantenimiento queda establecido
-                  en la propuesta.
+                  El equipo autorizado puede filtrar fichas por estado de carga
+                  para organizar las revisiones pendientes. La ficha completa se
+                  calcula según los requisitos de incorporación, con decisiones
+                  explícitas cuando un dato no aplica. Las cuentas y los permisos
+                  se administran según el rol; cada persona gestiona su nombre y
+                  contraseña desde Mi cuenta.
                 </p>
               </div>
             </article>

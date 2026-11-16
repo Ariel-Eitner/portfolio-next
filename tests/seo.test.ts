@@ -134,9 +134,9 @@ test("the FARO journey links to the public Digesto and serves its demonstrations
   const html = await response.text();
   assert.ok(html.includes(`href="${municipalDemo.url}"`));
   assert.match(html, /Ver en el mapa legal/);
-  assert.match(html, /27 páginas/);
+  assert.match(html, /29 páginas/);
   assert.doesNotMatch(html, /renovadas|nuevas capturas|Capturas municipales del|Recorrido actualizado/);
-  for (const name of ["cat-categorias", "cat-mapa-guia", "cat-mobile-mapa-guia"]) {
+  for (const name of ["cat-categorias", "cat-mapa-guia", "cat-mobile-mapa-guia", "cat-informe"]) {
     const image = await fetch(`${base}/images/faro/recorrido/${name}.webp`);
     assert.equal(image.status, 200);
     const metadata = await sharp(await image.arrayBuffer()).metadata();

@@ -6,7 +6,7 @@ export const faro = {
   description:
     "Software de digesto digital municipal para organizar ordenanzas, decretos y resoluciones. Búsqueda normativa, lectura por artículos y mapa legal para municipios de Argentina.",
   path: "/faro",
-  dateModified: "2026-11-11",
+  dateModified: "2026-11-16",
   socialImage: "/images/faro/faro-social.png",
   socialImageAlt:
     "FARO, digesto digital para municipios: logo del faro sobre un libro, red normativa y escudo, junto a sus funciones de búsqueda y mapa legal.",
@@ -20,6 +20,14 @@ export const municipalDemo = {
 } as const;
 
 export const faroQuestions = [
+  [
+    "¿Puedo compartir las conexiones de una norma en un informe?",
+    "Sí. Desde el mapa legal podés abrir un informe de la norma seleccionada o de un mapa con filtros explícitos. La vista previa permite revisar el documento antes de descargarlo en PDF o Word. El informe distingue las relaciones registradas de las citas detectadas e incluye enlaces para continuar la consulta.",
+  ],
+  [
+    "¿Qué herramientas tiene el equipo que mantiene el digesto?",
+    "El equipo autorizado puede consultar el estado de carga del corpus y combinarlo con los filtros habituales para localizar fichas pendientes. La ficha completa se calcula según los requisitos de carga y permite indicar cuando un dato no aplica. La administración de cuentas y permisos depende del rol asignado; cada persona puede actualizar su nombre y contraseña desde Mi cuenta.",
+  ],
   [
     "¿Puedo ver una implementación de FARO en funcionamiento?",
     "Sí. El Digesto Municipal de San Fernando del Valle de Catamarca está disponible en digesto.catamarcacapital.gob.ar. Podés explorar su búsqueda, consultar las normas incorporadas, leer sus artículos y recorrer el mapa legal. El recorrido y las presentaciones de esta página muestran capturas de esa implementación pública.",
