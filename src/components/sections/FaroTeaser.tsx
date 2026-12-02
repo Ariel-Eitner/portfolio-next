@@ -32,13 +32,18 @@ export default function FaroTeaser({ lang }: { lang: Lang }) {
                 : "A platform to organize, explore and connect a city’s legislation. Discover the proposal for municipal governments."}
             </p>
           </div>
-          <a
-            href="/faro"
-            className="inline-flex min-h-12 items-center gap-6 rounded-md bg-[#edc87f] px-5 py-3 text-sm font-semibold text-[#0c263b] transition-colors hover:bg-[#ffdfa2]"
-          >
-            {es ? "Conocer el digesto digital FARO" : "Explore FARO (Spanish)"}{" "}
-            <span aria-hidden="true">↗</span>
-          </a>
+          <div className="flex flex-col items-start gap-4">
+            <a
+              href="/faro"
+              className="inline-flex min-h-12 items-center gap-6 rounded-md bg-[#edc87f] px-5 py-3 text-sm font-semibold text-[#0c263b] transition-colors hover:bg-[#ffdfa2]"
+            >
+              {es ? "Conocer el digesto digital FARO" : "Explore FARO (Spanish)"}{" "}
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a href="/faro/ia" className="inline-flex min-h-11 items-center gap-3 text-sm text-[#edc87f] underline-offset-4 hover:underline">
+              {es ? "FARO IA · Inteligencia normativa" : "FARO IA · Legal information search (Spanish)"} <span aria-hidden="true">→</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>

@@ -1,6 +1,7 @@
 import type { Viewport } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import FaroIaTeaser from "@/components/faro/FaroIaTeaser";
 import Lighthouse from "@/components/faro/Lighthouse";
 import ToolsShowcase from "@/components/faro/ToolsShowcase";
 import ThemeToggle from "@/components/faro/ThemeToggle";
@@ -76,6 +77,7 @@ export default function FaroPage() {
           <div className={styles.navLinks}>
             <a href="#plataforma">La plataforma</a>
             <a href="#herramientas">Funciones</a>
+            <a href="#faro-ia">FARO IA</a>
             <Link href="/faro/como-funciona">Cómo funciona</Link>
             <a href="#implementacion">Implementación</a>
             <Link href="/" className={styles.portfolioLink}>
@@ -186,6 +188,8 @@ export default function FaroPage() {
         </section>
 
         <ToolsShowcase />
+
+        <FaroIaTeaser />
 
         <section className={styles.section} aria-labelledby="informes-titulo">
           <div className={styles.sectionIntro}>

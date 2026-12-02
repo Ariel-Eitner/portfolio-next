@@ -29,3 +29,13 @@ export function faroJourneySitemapEntry(): MetadataRoute.Sitemap[number] {
       .map(name => absolute(`/images/faro/recorrido/${name}.webp`)),
   };
 }
+
+export function faroIaSitemapEntry(): MetadataRoute.Sitemap[number] {
+  return {
+    url: absolute("/faro/ia"),
+    lastModified: new Date("2026-12-02"),
+    changeFrequency: "monthly",
+    priority: 0.8,
+    images: [absolute("/images/faro/faro-ia-social.png")],
+  };
+}

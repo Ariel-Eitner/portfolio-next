@@ -1,0 +1,71 @@
+.teaser {
+  margin: 0 auto;
+  border-block: 1px solid var(--line);
+  background: var(--hero-surface);
+  scroll-margin-top: 100px;
+}
+.teaserInner, .hero, .section, .contact {
+  max-width: 1240px;
+  margin: auto;
+  padding: 88px 48px;
+}
+.teaserInner, .hero {
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  gap: 64px;
+  align-items: center;
+}
+.mark { min-width: 0; width: 100%; max-width: 430px; margin: auto; }
+.mark svg { display: block; width: 100%; height: auto; }
+.kicker { color: var(--gold-text); font-size: 10px; font-weight: 650; letter-spacing: .16em; line-height: 1.8; }
+.teaser h2, .hero h1, .section h2, .contact h2 {
+  margin-top: 22px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  font-size: clamp(32px, 3.5vw, 49px);
+  line-height: 1.15;
+  letter-spacing: -.035em;
+}
+.hero h1 { font-size: clamp(40px, 4.3vw, 62px); }
+.teaser em, .hero em, .section em, .contact em { color: var(--gold-text); font-weight: 400; }
+.lead { margin-top: 24px !important; color: var(--muted); font-size: 16px; line-height: 1.85; max-width: 640px; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0; }
+.tags span { border: 1px solid var(--line); border-radius: 30px; padding: 7px 12px; font-size: 11px; color: var(--muted); }
+.status { font-size: 11px; color: var(--muted); letter-spacing: .04em; }
+.status::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); margin-right: 9px; }
+.button { display: inline-flex; align-items: center; justify-content: space-between; gap: 32px; padding: 15px 23px; margin-top: 26px; background: var(--primary-bg); color: var(--primary-ink); font-size: 13px; font-weight: 600; border-radius: 4px; }
+.button:hover { background: var(--primary-hover); }
+.back { display: inline-block; color: var(--muted); font-size: 12px; margin-bottom: 28px; }
+.back:hover { color: var(--gold-text); }
+.heroSurface { background: var(--hero-surface); border-bottom: 1px solid var(--line); }
+.principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 42px; }
+.principles article { border-top: 1px solid var(--line); padding-top: 23px; }
+.number { color: var(--gold-text); font: 12px monospace; }
+.principles h3, .stages h3 { font-size: 20px; font-weight: 500; line-height: 1.4; margin: 16px 0 12px; }
+.principles p, .stages p, .note, .flow p { color: var(--muted); font-size: 14px; line-height: 1.85; }
+.alternate { background: var(--alternate-surface); }
+.flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 36px; }
+.flow > div { padding: 28px; background: var(--panel-surface); }
+.flow strong { display: block; margin-bottom: 13px; font-size: 14px; font-weight: 600; }
+.example { margin-top: 32px; padding: 25px 30px; border-left: 3px solid var(--gold); background: var(--panel-surface); }
+.example blockquote { margin: 12px 0; font-family: Georgia, serif; font-size: 26px; line-height: 1.45; }
+.note { margin-top: 20px !important; max-width: 780px; }
+.stages { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 36px; }
+.stages article { padding: 32px; border: 1px solid var(--line); border-radius: 5px; background: var(--panel-surface); }
+.stages ul { margin: 18px 0 0; padding-left: 20px; color: var(--muted); font-size: 14px; line-height: 1.9; }
+.contact { border-top: 1px solid var(--line); text-align: center; }
+.contact .lead { margin-inline: auto; }
+.teaser a:focus-visible, .hero a:focus-visible, .contact a:focus-visible, .back:focus-visible { outline: 3px solid var(--gold); outline-offset: 5px; }
+@media (max-width: 1000px) {
+  .teaserInner, .hero { gap: 30px; }
+  .principles { gap: 20px; }
+}
+@media (max-width: 760px) {
+  .teaserInner, .hero, .section, .contact { padding: 54px 24px; }
+  .teaserInner, .hero, .principles, .flow, .stages { grid-template-columns: 1fr; }
+  .mark { max-width: 285px; }
+  .hero .mark { order: -1; }
+  .teaserInner { gap: 26px; }
+  .principles { gap: 28px; }
+  .stages article { padding: 25px; }
+}

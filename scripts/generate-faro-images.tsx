@@ -43,6 +43,25 @@ const social = renderToStaticMarkup(
   </svg>,
 );
 await sharp(Buffer.from(social)).png().toFile(`${directory}/faro-social.png`);
+const iaMark = renderToStaticMarkup(<LighthouseMark variant="ia" theme="dark" width={640} height={690} />);
+await writeFile(`${directory}/faro-ia-mark.svg`, iaMark);
+const iaSocial = renderToStaticMarkup(
+  <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+    <rect width="1200" height="630" fill="#071927" />
+    <LighthouseMark variant="ia" theme="dark" x={35} y={25} width={520} height={560.625} />
+    <path d="M585 85V545" stroke="#30485b" />
+    <g fontFamily="Arial, sans-serif">
+      <text x="625" y="145" fontSize="13" letterSpacing="2" fill="#edc47e">FARO IA · DESARROLLO ARGENTINO</text>
+      <text x="622" y="240" fontSize="54" fontWeight="700" fill="#e2edf4">Inteligencia</text>
+      <text x="622" y="303" fontSize="54" fontWeight="700" fill="#e2edf4">normativa.</text>
+      <path d="M625 340h60" stroke="#edc47e" strokeWidth="3" />
+      <text x="625" y="393" fontSize="22" fill="#afc1cf">Lenguaje natural. Eficiencia.</text>
+      <text x="625" y="430" fontSize="22" fill="#afc1cf">Autonomía de procesamiento.</text>
+      <text x="625" y="520" fontSize="14" fill="#edc47e">PILOTO FUNCIONAL · DESARROLLO CONTINUO</text>
+    </g>
+  </svg>,
+);
+await sharp(Buffer.from(iaSocial)).png().toFile(`${directory}/faro-ia-social.png`);
 console.log("FARO: static mark, icons and 1200×630 social image generated from LighthouseMark.");
 
 }

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
-import { faroSitemapEntry, faroJourneySitemapEntry } from "@/lib/faro-sitemap";
+import { faroSitemapEntry, faroJourneySitemapEntry, faroIaSitemapEntry } from "@/lib/faro-sitemap";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [faroSitemapEntry(), faroJourneySitemapEntry()];
+  return [faroSitemapEntry(), faroJourneySitemapEntry(), faroIaSitemapEntry()];
 }
