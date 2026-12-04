@@ -1,0 +1,26 @@
+.body { color: var(--color-ink-muted); font-size: 1.0625rem; line-height: 1.85; overflow-wrap: anywhere; }
+.body h2, .body h3 { color: var(--color-ink); font-family: var(--font-sans); line-height: 1.35; scroll-margin-top: 7rem; }
+.body h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin: 3.5rem 0 1.25rem; letter-spacing: -.025em; }
+.body h2:first-child { margin-top: 0; }
+.body h3 { font-size: 1.2rem; margin: 2rem 0 1rem; }
+.body p { margin: 0 0 1.25rem; }
+.body strong { color: var(--color-ink); font-weight: 600; }
+.body a { color: var(--color-accent); text-decoration: underline; text-underline-offset: .2em; }
+.body a:hover { color: var(--color-ink); }
+.body :global(.table-scroll) { overflow-x: auto; margin: 1.75rem 0; border: 1px solid var(--color-hairline-strong); border-radius: .5rem; }
+.body table { border-collapse: collapse; width: 100%; min-width: 30rem; font-size: .875rem; line-height: 1.6; }
+.body th { color: var(--color-ink); background: var(--color-raised); font-weight: 600; text-align: left; }
+.body td, .body th { padding: .9rem 1rem; vertical-align: top; border-bottom: 1px solid var(--color-hairline); }
+.body tr:last-child td { border-bottom: 0; }
+.body :global(.equation) { overflow-x: auto; text-align: center; font-family: 'Cambria Math', Georgia, serif; color: var(--color-ink); background: var(--color-raised); border: 1px solid var(--color-hairline); border-radius: .5rem; padding: 1rem; margin: 1.5rem 0; font-size: 1.4rem; }
+.body :global(.fraction) { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: .88em; line-height: 1.2; margin: 0 3px; }
+.body :global(.fraction .top) { border-bottom: 1px solid; padding: 0 4px 2px; }
+.body :global(.fraction .bottom) { padding: 2px 4px 0; }
+.body :global(.example), .body :global(.note) { border-left: 2px solid var(--color-accent); padding: .5rem 0 .5rem 1.25rem; margin: 1.5rem 0; }
+.body ol, .body ul { padding-left: 1.5rem; margin: 1.25rem 0; }
+.body li { margin-bottom: .75rem; scroll-margin-top: 7rem; }
+.body :global(.refs) { font-size: .9rem; }
+@media print {
+  .body { color: #222; }
+  .body h2, .body h3, .body strong, .body a { color: #111; }
+}

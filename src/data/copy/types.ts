@@ -18,6 +18,7 @@ export type Copy = {
 		research: { title: string; description: string };
 		legalMapResearch: { title: string; description: string };
 		readingCostResearch: { title: string; description: string };
+		cognitiveDebtResearch: { title: string; description: string };
 		keywords: string[];
 		ogAlt: string;
 	};

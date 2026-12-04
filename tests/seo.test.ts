@@ -170,6 +170,54 @@ test("portfolio documents open in a separate tab without forced downloads", asyn
   }
 });
 
+test("cognitive debt paper preserves the full article and opens a preview before download", async () => {
+  const assetBase = '/papers/deuda-tecnica-delegacion-cognitiva';
+  const pdfHref = `${assetBase}/ariel-eitner-deuda-tecnica.pdf`;
+  for (const [lang, route, index] of [
+    ['es', '/investigacion/deuda-tecnica-delegacion-cognitiva', '/investigacion'],
+    ['en', '/en/research/cognitive-delegation-technical-debt', '/en/research'],
+  ]) {
+    const response = await fetch(`${base}${route}`);
+    assert.equal(response.status, 200);
+    const html = await response.text();
+    assert.ok((await (await fetch(`${base}${index}`)).text()).includes(`href="${route}"`));
+    assert.equal([...html.matchAll(/<h1\b/g)].length, 1);
+    for (const id of ['resumen', 's1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 'bibliografia']) {
+      assert.ok(html.includes(`id="${id}"`), `${route}: ${id}`);
+    }
+    for (let i = 1; i <= 25; i++) assert.ok(html.includes(`id="ref${i}"`));
+    assert.ok(html.includes('class="fraction"'));
+    assert.ok(html.includes('role="region" aria-label="Tabla del paper"'));
+    assert.ok(html.includes(`href="${route}/pdf"`));
+    assert.doesNotMatch(html, /<a\b[^>]*\bdownload[\s=>]/);
+    const schema = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map(m => JSON.parse(m[1]!));
+    const article = schema.flatMap(s => s['@graph'] ?? []).find(s => s['@type'] === 'ScholarlyArticle');
+    assert.equal(article.datePublished, '2026-12-03');
+    assert.equal(article.inLanguage, 'es-AR');
+    const preview = await fetch(`${base}${route}/pdf`);
+    assert.equal(preview.status, 200);
+    const previewHtml = await preview.text();
+    assert.ok(previewHtml.includes(`${assetBase}/pagina-01.webp`));
+    const pdfLinks = [...previewHtml.matchAll(/<a\b[^>]*>/g)].map(m => attributes(m[0])).filter(a => a.href === pdfHref);
+    assert.equal(pdfLinks.find(a => a.download)?.download, 'ariel-eitner-deuda-tecnica.pdf');
+    assert.equal(pdfLinks.find(a => a.target === '_blank')?.target, '_blank');
+    assert.ok(previewHtml.includes(lang === 'es' ? 'Volver a la lectura web' : 'Back to web reading'));
+    const sitemap = await (await fetch(`${base}/sitemap.xml`)).text();
+    assert.ok(sitemap.includes(`<loc>${PUBLIC_SITE_URL}${route}</loc>`));
+    assert.ok(!sitemap.includes(`<loc>${PUBLIC_SITE_URL}${route}/pdf</loc>`));
+  }
+  const pdf = await fetch(`${base}${pdfHref}`);
+  assert.match(pdf.headers.get('content-type') ?? '', /application\/pdf/);
+  assert.doesNotMatch(pdf.headers.get('content-disposition') ?? '', /attachment/i);
+  assert.equal(Buffer.from(await pdf.arrayBuffer()).subarray(0, 5).toString(), '%PDF-');
+  for (let i = 1; i <= 16; i++) {
+    const response = await fetch(`${base}${assetBase}/pagina-${String(i).padStart(2, '0')}.webp`);
+    assert.equal(response.status, 200);
+    const image = await sharp(await response.arrayBuffer()).metadata();
+    assert.ok(image.width && image.width > 1400);
+  }
+});
+
 test("robots and sitemap consistently advertise the public origin and FARO images", async () => {
   const robots = await (await fetch(`${base}/robots.txt`)).text();
   assert.match(robots, /Allow: \//);
@@ -182,7 +230,7 @@ test("robots and sitemap consistently advertise the public origin and FARO image
   assert.equal(scopedResponse.status, 200);
   const scoped = await scopedResponse.text();
   assert.deepEqual([...scoped.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]).sort(), [
-    `${PUBLIC_SITE_URL}/faro`, `${PUBLIC_SITE_URL}/faro/como-funciona`,
+    `${PUBLIC_SITE_URL}/faro`, `${PUBLIC_SITE_URL}/faro/como-funciona`, `${PUBLIC_SITE_URL}/faro/ia`,
   ].sort());
   assert.ok(robots.includes(`Sitemap: ${PUBLIC_SITE_URL}/faro/sitemap.xml`));
   const verification = await fetch(`${base}/faro/googlea5f29fa56ca86491.html`);

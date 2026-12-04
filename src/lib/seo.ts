@@ -302,21 +302,21 @@ export function researchJsonLd(lang: Lang, copy: Copy, route: RouteKey) {
 			personNode(lang, copy),
 			websiteNode(lang, copy),
 			{
-				'@type': isArticle ? 'TechArticle' : 'CollectionPage',
+				'@type': route === 'cognitiveDebtResearch' ? 'ScholarlyArticle' : isArticle ? 'TechArticle' : 'CollectionPage',
 				'@id': `${url}#page`,
 				url,
 				name: copy.meta[route].title,
 				description: copy.meta[route].description,
-				inLanguage: LOCALE[lang],
+				inLanguage: route === 'cognitiveDebtResearch' ? 'es-AR' : LOCALE[lang],
 				isPartOf: { '@id': SITE_ID },
 				author: { '@id': PERSON_ID },
 				breadcrumb: { '@id': `${url}#breadcrumb` },
 				...(isArticle
 					? {
 							headline: copy.meta[route].title,
-							datePublished: '2026-09-16',
-							dateModified: '2026-09-16',
-							about: ['Legal information systems', 'Data visualisation', 'Software architecture'],
+							datePublished: route === 'cognitiveDebtResearch' ? '2026-12-03' : '2026-09-16',
+							dateModified: route === 'cognitiveDebtResearch' ? '2026-12-03' : '2026-09-16',
+							about: route === 'cognitiveDebtResearch' ? ['Technical debt', 'Cognitive delegation', 'AI-assisted software development'] : ['Legal information systems', 'Data visualisation', 'Software architecture'],
 						}
 					: {}),
 			},

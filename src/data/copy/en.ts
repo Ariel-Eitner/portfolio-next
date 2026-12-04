@@ -31,6 +31,7 @@ const en: Copy = {
 			description:
 				"A case study on lowering the Law Observatory's operating costs through CDN caching, Brotli compression, incremental invalidation, and precomputed references.",
 		},
+		cognitiveDebtResearch: { title: 'Technical debt through cognitive delegation', description: 'A paper by Ariel Eitner on productivity, understanding, autonomy and well-being in AI-assisted development. Full Spanish text and PDF, with FARO as a reference.' },
 		keywords: [
 			'Ariel Eitner',
 			'Ariel Eitner developer',

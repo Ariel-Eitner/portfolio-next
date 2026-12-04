@@ -10,8 +10,8 @@ export type ResearchSection = {
 };
 
 export type ResearchArticle = {
-	slug: 'legal-map-law-observatory' | 'reducing-reading-costs-law-observatory';
-	route: 'legalMapResearch' | 'readingCostResearch';
+	slug: 'legal-map-law-observatory' | 'reducing-reading-costs-law-observatory' | 'cognitive-delegation-technical-debt';
+	route: 'legalMapResearch' | 'readingCostResearch' | 'cognitiveDebtResearch';
 	category: ResearchCategoryId;
 	publishedAt: string;
 	readingMinutes: number;
@@ -299,4 +299,14 @@ export const readingCostArticle: ResearchArticle = {
 	],
 };
 
-export const researchArticles = [readingCostArticle, legalMapArticle];
+export const cognitiveDebtArticle: ResearchArticle = {
+ slug: 'cognitive-delegation-technical-debt', route: 'cognitiveDebtResearch', category: 'aiData',
+ publishedAt: '2026-12-03', readingMinutes: 35,
+ title: { es: 'Deuda técnica por delegación cognitiva en el desarrollo de software asistido por inteligencia artificial', en: 'Technical debt through cognitive delegation in AI-assisted software development' },
+ excerpt: { es: 'Productividad, comprensión, autonomía profesional y bienestar. Un enfoque técnico y social con FARO como caso de referencia. Paper completo para leer en la web y en PDF.', en: 'Productivity, understanding, professional autonomy and well-being, with FARO as a reference. Complete paper available in Spanish for web reading and PDF preview.' },
+ summary: { es: 'Cómo conservar la capacidad de comprender, verificar y mantener lo que producimos con IA.', en: 'How to preserve the ability to understand, verify and maintain what we produce with AI.' },
+ readerGuide: { es: { problem: 'Obligaciones futuras de comprensión y mantenimiento.', solution: 'Verificación, aprendizaje y criterio profesional.', contents: 'Evidencia, modelos y prácticas de gestión.' }, en: { problem: 'Future understanding and maintenance obligations.', solution: 'Verification, learning and professional judgment.', contents: 'Evidence, models and management practices.' } },
+ tags: ['IA', 'Deuda técnica', 'Delegación cognitiva', 'FARO'], sections: [],
+ pdfHref: '/papers/deuda-tecnica-delegacion-cognitiva/ariel-eitner-deuda-tecnica.pdf',
+};
+export const researchArticles = [cognitiveDebtArticle, readingCostArticle, legalMapArticle];

@@ -31,6 +31,7 @@ const es: Copy = {
 			description:
 				'Caso de estudio sobre la reducción de costos operativos del Observatorio de Leyes mediante caché CDN, compresión Brotli, invalidación incremental y precómputo de referencias.',
 		},
+		cognitiveDebtResearch: { title: 'Deuda técnica por delegación cognitiva', description: 'Paper de Ariel Eitner sobre productividad, comprensión, autonomía y bienestar en el desarrollo asistido por IA. Texto completo y PDF con FARO como referencia.' },
 		keywords: [
 			'Ariel Eitner',
 			'Ariel Eitner desarrollador',

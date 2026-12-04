@@ -31,6 +31,7 @@ export const routes = {
 	home: { es: '/', en: '/en' },
 	techMap: { es: '/mapa-tecnico', en: '/en/tech-map' },
 	research: { es: '/investigacion', en: '/en/research' },
+	cognitiveDebtResearch: { es: '/investigacion/deuda-tecnica-delegacion-cognitiva', en: '/en/research/cognitive-delegation-technical-debt' },
 	legalMapResearch: {
 		es: '/investigacion/mapa-legal-observatorio-leyes',
 		en: '/en/research/legal-map-law-observatory',
